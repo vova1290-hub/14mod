@@ -73,3 +73,24 @@ td {
 #cancel-btn {
     display: none;
 }
+
+*,
+::after,
+::before {
+    box-sizing: border-box;
+}
+
+.sort {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+.choices {
+    width: 200px;
+    height: 40px;
+}
+
+.sort-btn {
+    height: 40px;
+}

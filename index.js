@@ -1,23 +1,7 @@
-function handleFormSubmit(e) {
-    e.preventDefault()
-
-    const title = document.querySelector('#title').value;
-    const genre = document.querySelector('#genre').value;
-    const releaseYear = document.querySelector('#releaseYear').value;
-    const isWatched = document.querySelector('#isWatched').checked;
-
-    const film = {
-        id: Math.random(),
-        title: title,
-        genre: genre,
-        releaseYear: releaseYear,
-        isWatched: isWatched,
-    }
-
-    addFilmToLocalStorage(film) 
-
-    document.querySelector('#film-form').reset();
-}
+const element = document.querySelector('#list');
+const choices = new Choices(element);
+const sortBtn = document.querySelector('.sort-btn');
+const validate = new JustValidate('#film-form')
 
 function addFilmToLocalStorage(film) {
     const films = JSON.parse(localStorage.getItem('films')) || [];
@@ -102,7 +86,78 @@ function cancelEdit() {
     delete document.querySelector('#update-btn').dataset.id;
 }
 
-document.querySelector('#film-form').addEventListener("submit", handleFormSubmit)
+sortBtn.addEventListener('click', function() {
+    const sortBy = element.value;
+
+    let films = JSON.parse(localStorage.getItem('films')) || [];
+
+    if (sortBy === 'name') {
+        films.sort((a, b) => a.title.localeCompare(b.title));
+    } 
+    else if (sortBy === 'janr') {
+        films.sort((a, b) => a.genre.localeCompare(b.genre));
+    } 
+    else if (sortBy === 'date') {
+        films.sort((a, b) => Number(a.releaseYear) - Number(b.releaseYear));
+    }
+
+    localStorage.setItem('films', JSON.stringify(films));
+    renderTable();
+});
+
+validate.addField('#title', [
+    {
+        rule: 'required',
+        errorMessage: 'Введите название',
+    },
+]);
+
+validate.addField('#genre', [
+    {
+        rule: 'required',
+        errorMessage: 'Введите Жанр',
+    },
+]);
+
+validate.addField('#releaseYear', [
+    {
+        rule: 'required',
+        errorMessage: 'Введите Дату',
+    },
+    {
+        rule: 'number',
+        errorMessage: 'только числа',
+    },
+    {
+        rule: 'maxNumber',
+        value: 2027,
+        errorMessage: 'Максимум 2027 год',
+    },
+    {
+        rule: 'minNumber',
+        value: 1900,
+        errorMessage: 'минимум 1900 год',
+    },
+]);
+
+validate.onSuccess(function() {
+    const title = document.querySelector('#title').value;
+    const genre = document.querySelector('#genre').value;
+    const releaseYear = document.querySelector('#releaseYear').value;
+    const isWatched = document.querySelector('#isWatched').checked;
+
+    const film = {
+        id: Math.random(),
+        title: title,
+        genre: genre,
+        releaseYear: releaseYear,
+        isWatched: isWatched,
+    };
+
+    addFilmToLocalStorage(film);
+
+    document.querySelector('#film-form').reset();
+})
 
 document.querySelector('#update-btn').addEventListener('click', updateFilm);
 document.querySelector('#cancel-btn').addEventListener('click', cancelEdit);

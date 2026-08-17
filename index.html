@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/choices.js@11.1.0/public/assets/styles/choices.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/choices.js@11.1.0/public/assets/scripts/choices.min.js"></script>
+    <script src="https://unpkg.com/just-validate@latest/dist/just-validate.production.min.js"></script>
     <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -21,6 +27,15 @@
       <button id="update-btn" type="button">Обновить</button>
       <button id="cancel-btn" type="button">Отменить</button>
     </form>
+    <div class="sort">
+        <select id="list">
+            <option value="name">Название</option>
+            <option value="janr">Жанр</option>
+            <option value="date">год выпуска</option>
+        </select>
+        <button class="sort-btn">Сортировать</button>
+    </div>
+    
     <table id="film-table">
       <thead>
         <tr>
